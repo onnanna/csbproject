@@ -1,0 +1,16 @@
+<h1>Create user</h1>
+<form method="post">
+    {% csrf_token %}
+    <p>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" maxlength="150" required value="{{ username }}">
+        {% for error in errors.username %}<span>{{ error }}</span>{% endfor %}
+    </p>
+    <p>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required>
+        {% for error in errors.password %}<span>{{ error }}</span>{% endfor %}
+    </p>
+    <button type="submit">Register</button>
+</form>
+<p><a href="{% url 'login' %}">Login</a></p>

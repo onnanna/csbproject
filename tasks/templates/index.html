@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task List</title>
+</head>
+<body>
+    <h1>Task List</h1>
+    <p>Logged in as {{ request.user.username }}</p>
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+    </form>
+    <ul>
+        {% for task in tasks %}
+            <li>{{ task.task_text }}</li>
+        {% empty %}
+            <li>No tasks</li>
+        {% endfor %}
+    </ul>
+
+    <form method="post" action="{% url 'add_task' %}">
+        {% csrf_token %}
+        <input name="task_text">
+        <button type="submit">Add new task</button>
+    </form>
+</body>
+</html>
