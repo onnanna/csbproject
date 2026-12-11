@@ -12,7 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 # fix for flaw 2 and 5
-#import os
+# import os
 # fix for flaw 2
 # from dotenv import load_dotenv
 # load_dotenv(BASE_DIR / ".env")

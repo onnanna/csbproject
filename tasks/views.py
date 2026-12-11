@@ -9,8 +9,14 @@ from .models import Task
 # from django.core.exceptions import ValidationError
 
 # fix for flaw 5
+# from django.dispatch import receiver
+# from django.contrib.auth.signals import user_login_failed
 # import logging
 # logger = logging.getLogger(__name__)
+
+# @receiver(user_login_failed)
+# def login_failed(sender, request, **kwargs):
+#    logger.info("login failed")
 
 @login_required
 def add_task(request):
@@ -45,6 +51,7 @@ def user_tasks(request, user_id):
 #       return redirect("user_tasks", user_id=request.user.id)
 
     tasks = Task.objects.filter(owner=user_id)
+#    logger.info("login success") flaw 5
     return render(request, "index.html", {"tasks": tasks})
 
 
