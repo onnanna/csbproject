@@ -26,7 +26,7 @@ cd csbproject
 Create and activate virtual environment:
 ```bash
 python3 -m venv venv
-source .ven/bin/actvate
+source venv/bin/activate 
 ```
 Install Django:
 ```bash
